@@ -9,7 +9,7 @@ class OrderPage(BasePage):
     def select_metro_station(self, station_name):
         self.send_keys_to_element(OrderPageLocators.METRO_STATION, station_name)
         self.wait_for_element_visible(OrderPageLocators.METRO_STATION_LIST)
-        stations = self.driver.find_elements(*OrderPageLocators.METRO_STATION_LIST)
+        stations = self.find_elements(OrderPageLocators.METRO_STATION_LIST)
         stations[0].click()
 
     @allure.step("Выбрать срок аренды")
